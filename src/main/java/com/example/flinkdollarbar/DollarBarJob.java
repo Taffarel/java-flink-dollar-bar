@@ -17,13 +17,15 @@ public class DollarBarJob {
         conf.setString("log.level", "DEBUG");
 
         StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment(conf);
+        env.setParallelism(1);
+        env.enableCheckpointing(5000);
         StreamTableEnvironment tableEnv = StreamTableEnvironment.create(env);
 
         // Configuration (replace with your values)
         String kafkaBootstrapServers = "application-kafka-bootstrap.kafka:9092";
         String kafkaTopic = "price-action";
         String warehousePath = "s3://warehouse";
-        String nessieUri = "http://nessie.nessie:19120/api/v1";
+        String nessieUri = "http://nessie.nessie:19120/api/v2";
         String icebergTableName = "dollar_bars";
         double dollarThreshold = 10000.0;
 
